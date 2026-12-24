@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>At Taiwan’s convenience stores, the work never stops</title>
+<style>
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #1E3056;
+  --muted-foreground: #58647a;
+  --border: #d9dde4;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--background);
+  color: var(--foreground);
+}
+* { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
+body { margin: 0; }
+main { width: min(100%, 800px); margin: 0 auto; padding: 28px 24px 36px; }
+h1 { font-size: clamp(1.35rem, 3vw, 1.8rem); line-height: 1.22; }
+h2 { font-size: 1.2rem; line-height: 1.4; }
+.cursor-interaction { cursor: pointer; }
+button:focus-visible { outline: 2px solid #1E3056; outline-offset: 3px; border-radius: 4px; }
+@media (max-width: 540px) {
+  main { padding: 22px 16px 30px; }
+}
+</style>
+</head>
+<body>
+<main>
+<div id="editorial-shifts">
+  <style>
+    #editorial-shifts{--brand-blue:#4570D3;--brand-navy:#1E3056;--inactive:color-mix(in srgb,var(--foreground) 10%,var(--background));color:var(--foreground);font-family:inherit}
+    #editorial-shifts h1,#editorial-shifts h2,#editorial-shifts p{margin:0}
+    #editorial-shifts h1{font-weight:500;max-width:35em}
+    #editorial-shifts .dek{margin-top:.35rem;color:var(--muted-foreground);max-width:44em}
+    #editorial-shifts .content{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,1.1fr);align-items:start;gap:clamp(1rem,3vw,2rem);margin-top:1.2rem}
+    #editorial-shifts .clock{position:relative;max-width:340px;width:100%;aspect-ratio:1;margin:0 auto}
+    #editorial-shifts .clock-svg{display:block;width:100%;height:100%}
+    #editorial-shifts .arc{fill:var(--inactive);stroke:var(--background);stroke-width:3;transition:fill .18s}
+    #editorial-shifts .arc.selected{fill:var(--brand-blue)}
+    #editorial-shifts .clock-label{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;min-height:44px;min-width:58px;white-space:nowrap;padding:0 3px;border:0;background:none;color:var(--foreground);font:inherit;font-weight:500}
+    #editorial-shifts .clock-label[aria-pressed=true]{color:#fff}
+    #editorial-shifts .clock-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;white-space:nowrap}
+    #editorial-shifts .clock-center span{display:block;font-weight:500}
+    #editorial-shifts .clock-center small{display:block;color:var(--muted-foreground);margin-top:2px}
+    #editorial-shifts .time-label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;color:var(--foreground);font-size:.875em;font-weight:500;pointer-events:none}
+    #editorial-shifts .hint{text-align:center;color:var(--muted-foreground);font-size:.85em;margin-top:-.5rem}
+    #editorial-shifts .details{min-width:0}
+    #editorial-shifts .shift-heading{font-weight:500;color:var(--foreground)}
+    #editorial-shifts .shift-range{color:var(--muted-foreground);font-size:.9em;margin-top:.2rem;margin-bottom:.85rem}
+    #editorial-shifts .jobs{list-style:none;margin:0;padding:0;}
+    #editorial-shifts .jobs li{display:grid;grid-template-columns:6.1rem minmax(0,1fr);align-items:baseline;gap:.75rem;padding:.65rem 0;border-top:1px solid var(--border);overflow-wrap:break-word}
+    #editorial-shifts .jobs .time{color:var(--muted-foreground);font-size:.85em;font-variant-numeric:tabular-nums}
+    #editorial-shifts .jobs .job{line-height:1.45}
+    #editorial-shifts .jobs .rush strong{color:light-dark(#1E3056,#DBFFA3);font-weight:500}
+    #editorial-shifts .jobs.untimed li{grid-template-columns:minmax(0,1fr)}
+    #editorial-shifts .jobs.untimed li .time{display:none}
+    #editorial-shifts .note{margin-top:.6rem;font-size:.8em;color:var(--muted-foreground)}
+    @media(max-width:540px){#editorial-shifts .content{grid-template-columns:1fr;gap:1.4rem;align-items:start}#editorial-shifts .clock{max-width:300px}#editorial-shifts .jobs li{grid-template-columns:5.8rem minmax(0,1fr)}}
+    @media(prefers-reduced-motion:reduce){#editorial-shifts .arc{transition:none}}
+  </style>
+  <h1>At Taiwan’s convenience stores, the work never stops</h1>
+  <p class="dek">Across three shifts, clerks juggle everything from checkout and coffee orders to restocking shelves and handling packages.</p>
+  <div class="content">
+    <div>
+      <div class="clock">
+        <svg class="clock-svg" viewBox="0 0 340 340" role="img" aria-label="Three equal shifts: day from 7 AM to 3 PM, evening from 3 PM to 11 PM, night from 11 PM to 7 AM.">
+          <g class="arcs"></g>
+        </svg>
+        <div class="clock-center"><span>24 hours</span><small>3 shifts</small></div>
+        <button type="button" class="clock-label cursor-interaction" data-i="0" aria-pressed="true" aria-label="Day shift, 7 AM to 3 PM">Day</button>
+        <button type="button" class="clock-label cursor-interaction" data-i="1" aria-pressed="false" aria-label="Evening shift, 3 PM to 11 PM">Evening</button>
+        <button type="button" class="clock-label cursor-interaction" data-i="2" aria-pressed="false" aria-label="Night shift, 11 PM to 7 AM">Night</button>
+        <span class="time-label" style="left:50%;top:10.5%">7 AM</span>
+        <span class="time-label" style="left:89%;top:73%">3 PM</span>
+        <span class="time-label" style="left:11%;top:73%">11 PM</span>
+      </div>
+      <p class="hint">Click a shift to explore.</p>
+    </div>
+    <section class="details" aria-live="polite">
+      <h2 class="shift-heading">Day shift</h2>
+      <p class="shift-range">7 AM – 3 PM</p>
+      <ul class="jobs"></ul>
+      <p class="note"></p>
+    </section>
+  </div>
+  <script>
+    (() => {
+      const root=document.getElementById('editorial-shifts');
+      const data=[
+        {name:'Day shift',range:'7 AM – 3 PM',jobs:[
+          ['8–10 AM','<strong>Morning rush:</strong> checkout and coffee orders',true],
+          ['10–11 AM','Restock snacks and drinks; tidy the coffee station'],
+          ['11 AM–noon','Receive fresh food deliveries; take turns eating'],
+          ['Noon–1:30 PM','<strong>Lunch rush:</strong> checkout and coffee orders',true],
+          ['1:30–3 PM','Restock shelves, count cash and hand off to the next shift']
+        ],note:''},
+        {name:'Evening shift',range:'3 PM – 11 PM',jobs:[
+          ['3–4 PM','Clean the store and organize shelves'],
+          ['4–6:30 PM','Unpack deliveries and restock merchandise'],
+          ['6:30–7:30 PM','Take turns eating'],
+          ['7:30–8 PM','<strong>Evening rush:</strong> checkout, bill payments and kiosk services',true],
+          ['8–11 PM','Serve customers, take out trash, refill supplies and hand off']
+        ],note:''},
+        {name:'Overnight shift',range:'11 PM – 7 AM',jobs:[
+          ['','Deep-clean coffee machines and hot-food equipment'],
+          ['','Sort and dispose of expired food'],
+          ['','Clean the store'],
+          ['','Receive deliveries and restock meals, bread and frozen items'],
+          ['','Spend <strong>two hours</strong> processing online shopping packages']
+        ],note:'The order and timing of overnight duties were not specified.'}
+      ];
+      const buttons=[...root.querySelectorAll('.clock-label')];
+      const group=root.querySelector('.arcs');
+      const list=root.querySelector('.jobs');
+      const ns='http://www.w3.org/2000/svg';
+      function point(angle,r){const a=(angle-90)*Math.PI/180;return [170+r*Math.cos(a),170+r*Math.sin(a)]}
+      function arc(a,b){return 'M'+point(a,123)+' A123 123 0 0 1 '+point(b,123)+' L'+point(b,55)+' A55 55 0 0 0 '+point(a,55)+' Z'}
+      const paths=data.map((d,i)=>{
+        const p=document.createElementNS(ns,'path');
+        p.setAttribute('d',arc(i*120,(i+1)*120));
+        p.setAttribute('class','arc cursor-interaction');p.addEventListener('click',()=>select(i));group.appendChild(p);
+        const pos=point(i*120+60,91);
+        buttons[i].style.left=pos[0]/3.4+'%';
+        buttons[i].style.top=pos[1]/3.4+'%';
+        buttons[i].addEventListener('click',()=>select(i));
+        return p;
+      });
+      function select(i){
+        const d=data[i];
+        paths.forEach((p,j)=>p.classList.toggle('selected',j===i));
+        buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+        root.querySelector('.shift-heading').textContent=d.name;
+        root.querySelector('.shift-range').textContent=d.range;
+        list.classList.toggle('untimed',i===2);
+        list.innerHTML=d.jobs.map(([t,j,r])=>'<li class="'+(r?'rush':'')+'"><span class="time">'+t+'</span><span class="job">'+j+'</span></li>').join('');
+        root.querySelector('.note').textContent=d.note;
+        root.querySelector('.note').hidden=!d.note;
+      }
+      select(0);
+    })();
+  </script>
+</div>
+
+</main>
+</body>
+</html>
