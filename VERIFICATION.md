@@ -22,7 +22,10 @@ PASS for both repositories:
 - Both actual clones initially had shallow history; full history was fetched. Build
   environments must permit that fetch. Cloudflare execution remains NOT TESTED.
 
-Local HTTP checks returned 200 for every allowlisted `/v1/` runtime file. The exact
+Local HTTP checks returned 200 for every allowlisted `/v1/` runtime file. Shutdown
+inspection of the local parent-server log also found a browser `/favicon.ico` 404;
+that optional harness-root request is not an application runtime asset or a passed
+request. It does not establish a deployed-site error. The exact
 CSP remains the two approved origins, no X-Frame-Options, and the `/*` path selector.
 This is a configuration check only: actual HTTPS/CSP enforcement is NOT TESTED and
 belongs to CH.2B.3.
