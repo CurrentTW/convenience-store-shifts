@@ -1,10 +1,10 @@
 # Convenience Store Shifts
 
-CH.2B.1 Final preparation checkpoint: **2026-12-29 (Asia/Tokyo)**.
+CH.2B.1c pre-deployment review checkpoint: **2026-12-29 (Asia/Tokyo)**.
 Framework-free static application. No runtime, editorial, visual or dataset changes.
 
 Fetched remote main: `70c2b87c9340cafd216ab0e5fe6ab2434682c7ca` (unchanged from CH.2A).
-Starting local/remote feature HEAD: `94ec077089bc69df47c3278099e46207376bc2af`.
+Starting local/remote feature HEAD: `377385ce32efa5c1e0c04babcd04ae7b4eb1dd1b`.
 Continue `feat/ch-2b-1-embedding-preparation`; no merge or deployment in this task.
 Owner approved `/v1/` versioned output. Both eventual registrations remain preview-only.
 
@@ -124,7 +124,7 @@ The shell command assembles files; it does not call a deployment API.
 ## Owner steps before and during the next phase
 
 1. Review this existing feature branch and verification record. Resolve the remaining
-   conditions below; do not merge or deploy in CH.2B.1 Final.
+   conditions below; do not merge or deploy in CH.2B.1c.
 2. Confirm the Cloudflare project name, account and repository access. Review branch
    deployment controls to prevent unintended feature-branch deployments.
 3. Complete application-specific prerequisites and outstanding tests. Approve a
@@ -153,3 +153,10 @@ An iframe may therefore be narrow while its parent uses desktop height. Preserve
 scrolling and test the actual Story combination. No renderer change is included.
 All three states and measured width boundaries are in `VERIFICATION.md`; true touch,
 zoom, complete standalone viewport verification and actual Story testing remain open.
+
+CH.2B.1c classification: **B — verification/operational conditions remain**. The
+complete feature diff contains only `.gitignore`, `README.md`, `VERIFICATION.md`,
+`_headers`, `releases.tsv` and `scripts/assemble-pages.sh`. `index.html` remains
+byte-identical to main and to v1 source `70c2b87c9340cafd216ab0e5fe6ab2434682c7ca`.
+The release guards and all 14 same-origin width/state measurements were rerun.
+See the current checkpoint at the top of `VERIFICATION.md` for evidence limits.
