@@ -160,3 +160,17 @@ complete feature diff contains only `.gitignore`, `README.md`, `VERIFICATION.md`
 byte-identical to main and to v1 source `70c2b87c9340cafd216ab0e5fe6ab2434682c7ca`.
 The release guards and all 14 same-origin width/state measurements were rerun.
 See the current checkpoint at the top of `VERIFICATION.md` for evidence limits.
+
+
+## CH.4.1 candidate resize capability
+
+`embed-resize.js` implements the [Current resize v1 contract](RESIZE-PROTOCOL.md)
+for the two existing approved parents. It leaves standalone content, styles and
+interaction unchanged. Candidate v1 now pins runtime commit
+`0c1006e6e2c0fc214ee96b5c6c4ef310fb5fffd6`, with `index.html embed-resize.js`
+allowlisted. Canonical URL remains `https://convenience-store-shifts.pages.dev/v1/`.
+No deployment or published/frozen promotion is included.
+
+Verify with `node scripts/verify-resize.mjs`, `node scripts/verify-releases.mjs`
+and `sh scripts/assemble-pages.sh`. The release verifier uses disposable local
+clones; it never marks this repository's candidate published.

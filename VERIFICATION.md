@@ -1,3 +1,27 @@
+# CH.4.1 candidate verification — 2026-12-31
+
+Local protocol, responsive, keyboard, lifecycle and release-preservation checks PASS.
+Live approved-parent auto-resize NOT TESTED until separate merge/deployment approval.
+Previous evidence below is historical and does not describe the new script.
+
+- Runtime commit: `0c1006e6e2c0fc214ee96b5c6c4ef310fb5fffd6`.
+- v1 remains candidate; output only `_headers`, `v1/index.html`, `v1/embed-resize.js`.
+- index.html SHA-256: `4c5a4136f8edda4460e9484ff6f728f5d2a3d9f9c4be15efd4fab7e9159f0312`.
+- embed-resize.js SHA-256: `887ec0f347d07f121efb9cc174c75376b732bc59e252646994e3217b99833df3`.
+- _headers SHA-256 unchanged: `eb129f7056476bad65652d16e5b86290cf088b5afeafb8d5f28d47382c2d1e05`.
+- `node scripts/verify-resize.mjs`: source/origin/schema/identity validation, intrinsic
+  growth/shrink, invalid bounds, deduplication, standalone no-op and cleanup PASS.
+- `node scripts/verify-releases.mjs`: exact pinned blobs/inventory, reproducibility,
+  unreleased root edits ignored, missing object/asset failure retaining output,
+  v2 addition preserving v1, historical removal rejection, published revision/status/
+  asset guards and shallow history recovery PASS. The assembler itself is unchanged.
+- Runtime HTML diff is one external deferred script tag. Existing content, CSS,
+  shift logic, focus styling, CSP and dependencies are unchanged.
+- [Protocol](RESIZE-PROTOCOL.md) records the browser height matrix and remaining limits.
+- Screenshots are outside the repository; no fixtures ship.
+
+---
+
 # CH.2B.1c review — 2026-12-29 (Asia/Tokyo)
 
 **B — verification/operational conditions remain.** No application behavior or visual
